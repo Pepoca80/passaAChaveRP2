@@ -18,19 +18,6 @@
       <h1>Criar conta</h1>
 
       <form id="form-cadastro">
-        <div class="escolha" role="radiogroup" aria-label="Tipo de conta">
-          <label>
-            <input type="radio" name="tipo" value="locatario" checked>
-            <b>Quero alugar</b>
-            <span class="mu">Encontre um carro</span>
-          </label>
-          <label>
-            <input type="radio" name="tipo" value="proprietario">
-            <b>Sou proprietário</b>
-            <span class="mu">Anuncie seu carro</span>
-          </label>
-        </div>
-
         <label class="fld">Nome
           <input id="nome" required autocomplete="name" placeholder="Seu nome">
         </label>
@@ -51,22 +38,16 @@
   <script src="js/config.js"></script>
   <script src="js/comum.js"></script>
   <script>
-    // Link vindo da home com ?tipo=proprietario já marca a opção certa
-    if (new URLSearchParams(location.search).get('tipo') === 'proprietario') {
-      document.querySelector('input[name="tipo"][value="proprietario"]').checked = true;
-    }
-
     $('#form-cadastro').addEventListener('submit', async (e) => {
       e.preventDefault();
       const botao = e.submitter;
-      const tipo = document.querySelector('input[name="tipo"]:checked').value;
       botao.disabled = true;
 
-      // nome e tipo vão nos metadados; o trigger do banco cria o perfil com eles
+      // o nome vai nos metadados; o trigger do banco cria o perfil com ele
       const { data, error } = await sb.auth.signUp({
         email: $('#email').value.trim(),
         password: $('#senha').value,
-        options: { data: { nome: $('#nome').value.trim(), tipo } }
+        options: { data: { nome: $('#nome').value.trim() } }
       });
 
       if (error) {
@@ -77,7 +58,7 @@
 
       if (data.session) {
         // Confirmação de e-mail desligada: já entra direto
-        location.href = paginaDoTipo(tipo);
+        location.href = 'app.html';
       } else {
         // Confirmação de e-mail ligada no Supabase
         toast('Conta criada! Confirme pelo link enviado ao seu e-mail e depois entre.');
