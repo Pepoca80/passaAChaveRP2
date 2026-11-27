@@ -187,3 +187,34 @@ button { cursor: pointer; }
   transition: opacity .2s;
 }
 #toast.on { opacity: 1; }
+
+/* ============ Conta única, fotos e contrato ============ */
+.modo { display: inline-flex; border: 1px solid var(--ink); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+.modo button { border: 0; background: var(--surf); padding: 10px 18px; min-height: 44px; font-weight: 500; }
+.modo button[aria-pressed="true"] { background: var(--acc); color: #14233a; font-weight: 600; }
+.foto { width: 100%; height: 130px; object-fit: cover; display: block; background: var(--line); }
+.foto.big { height: 300px; border-radius: 14px; }
+.slide .foto { height: 120px; }
+.thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
+.thumbs button { padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; width: 72px; height: 54px; background: none; }
+.thumbs button[aria-current="true"] { border-color: var(--acc); }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fotos-edit { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.fotos-edit .item { position: relative; width: 84px; height: 64px; }
+.fotos-edit img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.fotos-edit .x { position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); padding: 0; line-height: 1; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.check input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
+.aviso-box { border: 1px solid var(--acc); background: color-mix(in srgb, var(--acc) 18%, var(--surf)); border-radius: 10px; padding: 12px 14px; font-size: 14px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.dlg { width: min(720px, 94vw); max-height: 90vh; border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--surf); color: var(--ink); }
+.dlg[open] { display: flex; flex-direction: column; gap: 12px; }
+.dlg::backdrop { background: rgba(10, 18, 30, .55); }
+.contrato-texto { white-space: pre-wrap; font: 14px/1.55 "Instrument Sans", system-ui, sans-serif; overflow: auto; margin: 0; flex: 1; }
+.dlg-rodape { justify-content: flex-end; }
+@media print {
+  .wrap, #toast { display: none; }
+  .dlg { position: static; width: auto; max-height: none; border: 0; }
+  .dlg-rodape { display: none; }
+  .contrato-texto { overflow: visible; }
+  body { background: #fff; color: #000; }
+}
